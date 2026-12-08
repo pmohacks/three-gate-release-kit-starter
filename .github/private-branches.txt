@@ -1,0 +1,6 @@
+# Branch names or glob patterns blocked from ever being pushed to remote.
+# One pattern per line; comments start with #.
+private/*
+secrets/*
+mock/*
+sandbox/local-*

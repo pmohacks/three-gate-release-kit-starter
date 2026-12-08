@@ -1,0 +1,61 @@
+name: Deliverable Ticket
+description: Open a ticket for any feature, fix, guide, copy update, or experiment before writing code.
+title: "[TYPE] Short plain-English title"
+labels: ["deliverable", "stage:intake"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every deliverable gets a single GitHub Issue so all AI assistants and the owner see the same board, strategy fit, links, and peer review verdicts.
+
+  - type: dropdown
+    id: alignment
+    attributes:
+      label: Strategic Alignment Check (_ops/STRATEGY.md)
+      description: Verify how this fits the current 90-day goal before starting Dev work.
+      options:
+        - "Aligned: directly moves Priority 1, 2, or 3"
+        - "Sandbox / Drift: exploratory idea (stays on Dev branch unless owner promotes)"
+        - "Strategy Pivot: updates _ops/STRATEGY.md (needs owner decision first)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What this delivers (plain English)
+      description: Describe the outcome for the end user in 2 to 4 plain sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Specs, PRs, Docs & Preview Links
+      description: Paste any spec links, related docs, Staging paths, or preview URLs here.
+      placeholder: |
+        - Strategy link: _ops/STRATEGY.md
+        - Optional Step 0 Review sketch (/r/...):
+        - Pull Request:
+        - Dev or Stage review path:
+
+  - type: input
+    id: shared_files
+    attributes:
+      label: Shared files touched (if any)
+      description: Check _ops/LIVE-STATUS.md first. List any shared routing, layout, config, or workflow files.
+      placeholder: "None"
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria (What "Done" Looks Like)
+      description: List concrete checks (Desktop + Mobile visuals, automated tests, edge cases).
+      value: |
+        - [ ] Confirmed aligned with `_ops/STRATEGY.md` and `_ops/DECISIONS.md`
+        - [ ] Automated checks pass (`node tests/verify-kit.mjs` or project tests)
+        - [ ] Visual preview reviewed on Desktop and Mobile
+        - [ ] Second-AI peer review verdict posted (`Approved`)
+        - [ ] Owner Dev approval before stacking onto `staging` (Stage)
+    validations:
+      required: true

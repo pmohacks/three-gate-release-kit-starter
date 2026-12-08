@@ -1,0 +1,8 @@
+Always read AGENTS.md, _ops/STRATEGY.md, _ops/DECISIONS.md, and _ops/LIVE-STATUS.md before editing any file in this repository.
+
+Follow these mandatory rules:
+1. Check strategic alignment against _ops/STRATEGY.md before starting work. Tag unplanned detours as drift-experiment on an isolated Dev branch.
+2. Never edit shared files locked in _ops/LIVE-STATUS.md without checking open pull requests first.
+3. Work only on Dev branches (feat/*, fix/*, ops/*). Never push directly to staging or main without explicit human owner approval.
+4. Create a conflict-free handoff note under _ops/notes/ via `node scripts/ai-notes.mjs add` before pushing any branch.
+5. Never commit real passwords, API keys, tokens, or live payment keys. Keep Staging-only credentials strictly in Preview/Staging environment variables.

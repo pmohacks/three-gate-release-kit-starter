@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Shared local safety hook for the Three-Gate Release Kit (Dev -> Staging -> Production).
+# Activated per clone via: git config core.hooksPath .github/hooks
+set -euo pipefail
+
+PROD_BRANCH="${PROD_BRANCH:-main}"
+STAGING_BRANCH="${STAGING_BRANCH:-staging}"
+PRIVATE_PATTERNS_FILE=".github/private-branches.txt"
+
+matches_private_branch() {
+  local short_branch="$1"
+  [ -f "$PRIVATE_PATTERNS_FILE" ] || return 1
+  while IFS= read -r raw_line || [ -n "$raw_line" ]; do
+    local pattern
+    pattern="$(echo "$raw_line" | sed 's/#.*//' | xargs)"
+    [ -z "$pattern" ] && continue
+    case "$short_branch" in
+      $pattern) return 0 ;;
+    esac
+  done < "$PRIVATE_PATTERNS_FILE"
+  return 1
+}
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  remote_short="${remote_ref#refs/heads/}"
+  local_short="${local_ref#refs/heads/}"
+
+  # 1. Never push designated private/sensitive branches.
+  if matches_private_branch "$remote_short" || matches_private_branch "$local_short"; then
+    echo "BLOCKED: Branch '$remote_short' matches .github/private-branches.txt and must never be pushed." >&2
+    exit 1
+  fi
+
+  # 2. Gate 3 guard: Block direct pushes to Production unless explicitly approved via ALLOW_MAIN_PUSH=1.
+  if [ "$remote_ref" = "refs/heads/${PROD_BRANCH}" ] && [ "${ALLOW_MAIN_PUSH:-0}" != "1" ]; then
+    echo "BLOCKED: Direct push to '${PROD_BRANCH}' is disabled (Universal 3-Gate Release Law)." >&2
+    echo "Push your work to a Dev branch, review on Staging, or re-run with ALLOW_MAIN_PUSH=1 after explicit owner approval." >&2
+    exit 1
+  fi
+
+  # 3. Gate 2 guard: Block direct pushes to Staging unless explicitly approved via ALLOW_STAGING_PUSH=1.
+  if [ "$remote_ref" = "refs/heads/${STAGING_BRANCH}" ] && [ "${ALLOW_STAGING_PUSH:-0}" != "1" ]; then
+    echo "BLOCKED: Direct push to '${STAGING_BRANCH}' is disabled without owner Dev approval." >&2
+    echo "Every change stays on a Dev branch first until approved. Once approved, re-run with ALLOW_STAGING_PUSH=1." >&2
+    exit 1
+  fi
+
+  # 4. Require a conflict-free AI handoff note in _ops/notes/ on Dev branch pushes.
+  if [ "$remote_ref" != "refs/heads/${PROD_BRANCH}" ] && [ "$remote_ref" != "refs/heads/${STAGING_BRANCH}" ] && [ "${SKIP_AI_NOTE:-0}" != "1" ]; then
+    if [ "$local_sha" != "0000000000000000000000000000000000000000" ] && [ -f "scripts/ai-notes.mjs" ]; then
+      if git rev-parse --verify "origin/${PROD_BRANCH}" >/dev/null 2>&1; then
+        node scripts/ai-notes.mjs check --base "origin/${PROD_BRANCH}" --head "$local_sha" --branch "$remote_short"
+      fi
+    fi
+  fi
+done

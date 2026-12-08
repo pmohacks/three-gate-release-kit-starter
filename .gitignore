@@ -1,0 +1,20 @@
+# Local environment secrets (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies and build artifacts
+node_modules/
+dist/
+build/
+.output/
+
+# Hosting CLI caches
+.wrangler/
+.vercel/
+.netlify/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.log
