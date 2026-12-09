@@ -1,40 +1,106 @@
 # Three-Gate Release Kit Starter (MIT)
 
-Give Claude, Gemini, Cursor, Codex, and Windsurf Fortune 500 release discipline in 5 minutes so rough AI edits never push straight to your live website.
+[![MIT Licence](https://img.shields.io/badge/Licence-MIT%20%240-111214?style=flat-square&labelColor=F7E018)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-0F766E?style=flat-square)](scripts/test-hooks.mjs)
+[![Node 18+](https://img.shields.io/badge/Node-18%2B-1E40AF?style=flat-square)](scripts/bootstrap.mjs)
+[![Works With Any AI Agent](https://img.shields.io/badge/AI%20Agents-Claude%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20%C2%B7%20Codex-312E81?style=flat-square)](SKILL.md)
+[![Explainer Video 1:14](https://img.shields.io/badge/Explainer%20Video-1%3A14%20Walkthrough-2563EB?style=flat-square)](https://pmohacks.com/release-kit/)
 
-Think of **Step 0 Review** like a developer checking rough ideas locally on their laptop before opening code review in Dev. Early AI layouts get inspected safely in private, real code builds inside Dev, approved updates batch inside Stage, and tested releases publish cleanly to Production.
+**Give Claude, Cursor, Gemini, Codex, and Windsurf Fortune 500 release guardrails in 60 seconds so rough AI edits never push straight to your live website.**
 
-## What Is Included in the Free Starter ($0, MIT Licence)
+[![Three-Gate Release Kit: 4 Clear Release Gates](docs/assets/hero-four-gates.png)](https://pmohacks.com/release-kit/)
 
-- `SKILL.md`: Portable workflow skill with the Day-1 Guided Setup Wizard and ongoing release rules across Claude, Gemini, Cursor, Codex, and Windsurf.
-- `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules`: Single shared instruction source so multiple AI assistants stay in sync.
-- `_ops/STRATEGY.md` & `_ops/DECISIONS.md`: Strategic Alignment Gate keeping AI work tied to your 90-day goal and preventing agents from silently overriding prior decisions.
-- `_ops/notes/` & `scripts/ai-notes.mjs`: Conflict-free handoff notes per task so separate AI sessions never collide.
-- `.github/hooks/pre-push` & `.github/private-branches.txt`: Local safety hook blocking accidental pushes directly to `main`, `staging`, or private draft branches.
-- `.github/ISSUE_TEMPLATE/deliverable.yml` & `.github/PULL_REQUEST_TEMPLATE.md`: Deliverable ticket and cross-AI review templates.
-- `scripts/bootstrap.mjs` & `scripts/alignment-check.mjs`: One-command hook setup and alignment check.
+*Watch the 1:14 explainer video, read the full transcript, or inspect the packaged host adapters at [pmohacks.com/release-kit/](https://pmohacks.com/release-kit/).*
 
-## Day-1 Quick-Start (2 Steps)
+---
 
-1. Drop these files into your project repository and enable local hooks:
+## Why this exists
+
+Most solo founders and small teams host private websites and apps in GitHub Free repositories, which do not include server-side branch protection. When an AI coding agent believes a fix is finished, running a single push command can drop half-checked code straight onto `main` or test a preview checkout against live payment keys before you even finish reading the diff.
+
+Instead of relying on polite prompt reminders alone, this repository puts hard git guardrails and shared AI rules directly inside your codebase. Think of **Step 0 Review** like inspecting rough mockups locally on your laptop before pushing code to **Dev** for proper code review, then stacking approved updates in **Stage** with safe test billing before touching **Production**.
+
+---
+
+## How the 4 stages work
+
+![How the 4-Stage Release Workflow Keeps AI Builds Safe](docs/assets/four-stages-grid.png)
+
+---
+
+## See the pre-push hook catch a live push
+
+Every push passes through `.github/hooks/pre-push` and an isolated self-test verifies all 6 safety boundaries in about 1 second without touching your real repository:
 
 ```bash
-node scripts/bootstrap.mjs
-node scripts/alignment-check.mjs
+node scripts/test-hooks.mjs
 ```
 
-2. Paste this prompt into Claude, Gemini, Cursor, or Codex:
+![Real Terminal Output Showing Blocked Main/Staging Pushes and 6/6 Self-Test Pass](docs/assets/pre-push-terminal-demo.png)
+
+---
+
+## 60-Second Quick Install
+
+### Option A: Add safely to an existing repository
+
+Run this from the root of your existing project. It copies the governance files, hooks, and scripts cleanly without ever overwriting your existing `README.md`, `LICENSE`, `.gitignore`, or custom project files:
+
+```bash
+git clone --depth 1 https://github.com/pmohacks/three-gate-release-kit-starter.git /tmp/rk-starter \
+  && bash /tmp/rk-starter/scripts/install-into-repo.sh . \
+  && rm -rf /tmp/rk-starter
+```
+
+### Option B: Clone standalone and run the 6-check hook test
+
+```bash
+git clone https://github.com/pmohacks/three-gate-release-kit-starter.git
+cd three-gate-release-kit-starter
+node scripts/bootstrap.mjs
+node scripts/test-hooks.mjs
+```
+
+### Step 2: Paste this prompt into Claude, Cursor, Gemini, Codex, or Windsurf
 
 ```text
-Read SKILL.md and AGENTS.md in this repository. Help me fill _ops/STRATEGY.md with my 90-day goal and hard NOT-doing fences, activate .github/hooks/pre-push, and enforce the Review -> Dev -> Stage -> Production workflow cleanly.
+Read SKILL.md and AGENTS.md in this repository. Help me fill _ops/STRATEGY.md with my 90-day goal and hard NOT-doing fences, verify scripts/alignment-check.mjs and scripts/test-hooks.mjs both pass, and enforce the Review -> Dev -> Stage -> Production workflow cleanly.
 ```
 
-## Want the Turnkey Multi-Host Release Infrastructure?
+---
 
-Upgrade anytime at **[pmohacks.com/release-kit/](https://pmohacks.com/release-kit/)**:
+## What is inside this $0 MIT starter
 
-- **Pro Kit ($49 one-time):** Adds the Step 0 Review Worker (`review.`), private Stage `/release/` Control Hub (`stage.`), ready-to-drop adapters for **Cloudflare Pages, Vercel, Netlify, and GitHub Actions**, the automated `$0` live-payment blocker, the 6-stage Cloud AI Board, 15 security checks (`verify-kit.mjs`), and instant 15-second rollback tooling.
-- **48-Hour Async Setup ($295 solo / $750 team):** We wire all four stages (`review.`, `dev.`, `stage.`, and your live site) end-to-end on your host inside 48 hours with zero live calls required.
+| File / Folder | Purpose |
+|---|---|
+| `SKILL.md` | Portable workflow skill with Day-1 guided setup and release gates for Claude, Cursor, Gemini, Codex, and Windsurf |
+| `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursorrules` | Single shared rule source keeping multiple AI editors aligned on the same gates |
+| `.github/hooks/pre-push` | Local git hook blocking unapproved pushes to `main`, `staging`, and private draft patterns |
+| `.github/private-branches.txt` | Branch name patterns blocked from ever leaving your local machine |
+| `_ops/STRATEGY.md` & `_ops/DECISIONS.md` | 90-day Strategic Alignment Anchor and locked decision log stopping scope drift |
+| `_ops/notes/` & `scripts/ai-notes.mjs` | Conflict-free per-task AI handoff notes so parallel agents never collide on a shared changelog |
+| `scripts/bootstrap.mjs` & `scripts/install-into-repo.sh` | One-command local hook activation and non-destructive installer for existing repositories |
+| `scripts/alignment-check.mjs` | Prints your active 90-day goal, top 3 priorities, hard fences, and locked shared files before coding |
+| `scripts/test-hooks.mjs` | Zero-dependency 6-check self-test verifying `main`, `staging`, private branch, and handoff note enforcement |
+| `.github/ISSUE_TEMPLATE/deliverable.yml` & `.github/PULL_REQUEST_TEMPLATE.md` | Deliverable tracking and cross-AI second-opinion review templates |
+
+---
+
+## Free $0 MIT Starter vs. Optional Pro Infrastructure
+
+Everything above is $0 under an MIT licence. If you want the pre-built multi-host infrastructure ready to deploy with zero wiring, the optional packaged tiers live at [pmohacks.com/release-kit/](https://pmohacks.com/release-kit/):
+
+| Feature | MIT Starter ($0) | Pro Kit ($49 one-time) | 48-Hour Setup ($295 solo / $750 team) |
+|---|---|---|---|
+| `SKILL.md`, `AGENTS.md`, AI handoff notes & alignment anchor | Included | Included | Included & configured |
+| Local `.github/hooks/pre-push` + `test-hooks.mjs` (6 checks) | Included | Included | Included & verified |
+| Step 0 Review Cloudflare Worker (`review.`) | DIY guide | Ready-to-deploy Worker | Wired on your domain |
+| Private Stage Release Control Hub (`/release/`) | Branch workflow | Turnkey `/release/` UI + batch flow | Wired on your host |
+| `$0` test billing guard blocking live payment keys | Checklist | Drop-in runtime blocker | Configured & tested live |
+| Host adapters (Cloudflare Pages, Vercel, Netlify, GitHub Actions) | Manual wiring | 4 ready-to-drop adapters | Installed on your repo |
+| Security & guardrail audit suite (`verify-kit.mjs`) | 6 hook checks | 15 full release checks | Verified live + 14-day check |
+
+---
 
 ## Licence
 
